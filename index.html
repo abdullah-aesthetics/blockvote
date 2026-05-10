@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlockVote — Decentralized Voting DApp</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🗳️</div>
+    <span>BlockVote</span>
+  </div>
+  <div class="nav-right">
+    <div class="network-badge"><div class="dot-green"></div>Sepolia Testnet</div>
+    <button class="btn btn-ghost btn-sm" onclick="showTab('admin')">⚙ Admin</button>
+    <button class="btn btn-primary btn-sm" id="walletBtn" onclick="handleWallet()">🔗 Connect Wallet</button>
+  </div>
+</nav>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" onclick="showTab('dashboard')">🏛 Election</div>
+  <div class="tab" onclick="showTab('vote')">🗳 Cast Vote</div>
+  <div class="tab" onclick="showTab('results')">📊 Live Results</div>
+  <div class="tab" onclick="showTab('history')">🔗 Blockchain Log</div>
+  <div class="tab" onclick="showTab('admin')">🛡 Admin</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main" id="mainContent"></div>
+
+<!-- WALLET MODAL -->
+<div class="modal-overlay" id="walletModal" style="display:none">
+  <div class="modal">
+    <h2>🔗 Connect Your Wallet</h2>
+    <p>Your wallet address is your unique voter identity on-chain. One wallet, one immutable vote.</p>
+    <div class="wallet-options">
+      <div class="wallet-opt" onclick="connectWallet('MetaMask')">
+        <div class="wallet-opt-icon" style="background:rgba(232,128,58,0.12)">🦊</div>
+        <div><div>MetaMask</div><div class="wallet-opt-meta">Browser extension — Most popular</div></div>
+      </div>
+      <div class="wallet-opt" onclick="connectWallet('WalletConnect')">
+        <div class="wallet-opt-icon" style="background:rgba(59,130,246,0.12)">🔵</div>
+        <div><div>WalletConnect</div><div class="wallet-opt-meta">Scan QR with any mobile wallet</div></div>
+      </div>
+      <div class="wallet-opt" onclick="connectWallet('Coinbase')">
+        <div class="wallet-opt-icon" style="background:rgba(22,82,240,0.12)">💼</div>
+        <div><div>Coinbase Wallet</div><div class="wallet-opt-meta">Self-custody with cloud backup</div></div>
+      </div>
+    </div>
+    <button class="btn btn-ghost" style="width:100%;margin-top:12px" onclick="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- OTP MODAL -->
+<div class="modal-overlay" id="otpModal" style="display:none">
+  <div class="modal">
+    <h2>🔐 OTP Verification</h2>
+    <p>A 6-digit code has been dispatched to your registered contact. Enter it to broadcast your vote to the Ethereum network.</p>
+    <div class="otp-boxes">
+      <input class="otp-box" maxlength="1" id="otp0" oninput="otpNext(0)" type="text">
+      <input class="otp-box" maxlength="1" id="otp1" oninput="otpNext(1)" type="text">
+      <input class="otp-box" maxlength="1" id="otp2" oninput="otpNext(2)" type="text">
+      <input class="otp-box" maxlength="1" id="otp3" oninput="otpNext(3)" type="text">
+      <input class="otp-box" maxlength="1" id="otp4" oninput="otpNext(4)" type="text">
+      <input class="otp-box" maxlength="1" id="otp5" oninput="otpNext(5)" type="text">
+    </div>
+    <p style="text-align:center;font-size:11px;color:var(--text3);margin-bottom:14px">Demo: type <strong style="color:var(--accent)">123456</strong> to simulate</p>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost" style="flex:1" onclick="closeOTP()">Cancel</button>
+      <button class="btn btn-primary" style="flex:2" onclick="confirmVote()">Confirm & Broadcast</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast">
+  <div class="toast-icon" id="toastIcon"></div>
+  <div><div class="toast-title" id="toastTitle"></div><div class="toast-msg" id="toastMsg"></div></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
